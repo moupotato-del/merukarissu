@@ -5,24 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>メル札</title>
+<title>MERUTAG | メルタグ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f2f3f7;
+    --bg: #dfe5ee;
     --surface: #ffffff;
-    --surface-2: #f8f9fb;
-    --text: #181a1f;
-    --muted: #6c727f;
-    --border: rgba(0, 0, 0, 0.08);
-    --accent: #e53935;
-    --accent-dark: #c62828;
-    --accent-soft: #ffebee;
-    --blue: #1976d2;
-    --blue-soft: #e3f2fd;
-    --ok: #2e7d32;
-    --ok-soft: #e8f5e9;
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.08);
+    --surface-2: #f1f5f9;
+    --text: #111827;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --input-border: #b8c4d4;
+    --accent: #d32f2f;
+    --accent-dark: #b71c1c;
+    --accent-soft: #fde8e8;
+    --blue: #1565c0;
+    --blue-soft: #e3f0ff;
+    --ok: #1b7e3c;
+    --ok-soft: #e3f7eb;
+    --warn: #c2410c;
+    --warn-soft: #ffedd5;
+    --gold: #c6a15b;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
     --radius: 16px;
     --nav-h: 68px;
   }
@@ -42,119 +49,150 @@
     overscroll-behavior-y: none;
   }
 
-  /* トップヘッダー */
   header {
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1.5px solid #cbd5e1;
     padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
   }
 
   .app-brand {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-weight: 800;
-    font-size: 1.05rem;
-    letter-spacing: -0.02em;
+    opacity: 0.95;
   }
 
-  .app-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #ff5252, #d32f2f);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 0.9rem;
-    font-weight: 900;
-    box-shadow: 0 2px 6px rgba(229, 57, 53, 0.35);
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .brand-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .brand-en {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: #1f1d1a;
+    text-transform: uppercase;
+  }
+
+  .brand-sub {
+    font-size: 0.56rem;
+    letter-spacing: 0.28em;
+    color: #7a6847;
+    margin-top: 2px;
+    font-weight: 700;
   }
 
   .header-pill {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #5a4620;
+    background: #f6ecd7;
+    border: 1px solid #d7be89;
+    padding: 4px 11px;
     border-radius: 999px;
   }
 
-  /* メイン領域 */
   main {
     max-width: 640px;
     margin: 0 auto;
-    padding: 12px 12px calc(var(--nav-h) + env(safe-area-inset-bottom) + 92px);
+    padding: 14px 12px calc(var(--nav-h) + env(safe-area-inset-bottom) + 92px);
   }
 
   .hidden { display: none !important; }
 
-  /* カード */
   .card {
     background: var(--surface);
     border-radius: var(--radius);
-    padding: 14px;
-    margin-bottom: 12px;
+    padding: 15px;
+    margin-bottom: 14px;
     box-shadow: var(--shadow-sm);
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
   }
 
   .card-title {
-    font-size: 0.9rem;
+    font-size: 0.94rem;
     font-weight: 800;
-    margin: 0 0 10px;
+    color: #0f172a;
+    margin: 0 0 11px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
 
+  /* 各カードの役割がひと目で分かる配色 */
   .smart-card {
-    background: linear-gradient(180deg, #fff5f5 0%, #ffffff 65%);
-    border: 1.5px solid rgba(229, 57, 53, 0.28);
+    background: linear-gradient(180deg, #fff1f0 0%, #ffffff 78%);
+    border: 1.5px solid #f0b4b4;
+    border-left: 5px solid var(--accent);
   }
 
   .profit-card {
-    background: linear-gradient(180deg, #f3f8ff 0%, #ffffff 70%);
-    border: 1px solid rgba(25, 118, 210, 0.18);
+    background: linear-gradient(180deg, #eef6ff 0%, #ffffff 80%);
+    border: 1.5px solid #b3d1f7;
+    border-left: 5px solid var(--blue);
   }
 
-  /* フォーム */
+  .output-card {
+    background: linear-gradient(180deg, #f0faf4 0%, #ffffff 82%);
+    border: 1.5px solid #a7dfbe;
+    border-left: 5px solid var(--ok);
+  }
+
   label.field {
     display: block;
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #334155;
     margin-bottom: 4px;
   }
 
   input[type="text"],
   input[type="number"],
+  input[type="url"],
   textarea,
   select {
     width: 100%;
     padding: 11px 12px;
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    border: 1.5px solid var(--input-border);
     border-radius: 12px;
     font-size: 16px;
     font-family: inherit;
-    background: var(--surface-2);
+    background: #ffffff;
     color: var(--text);
-    transition: border-color 0.15s, background 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #94a3b8;
   }
 
   input:focus, textarea:focus, select:focus {
     outline: none;
-    border-color: var(--accent);
-    background: #fff;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.16);
+    background: #ffffff;
   }
 
   textarea { resize: vertical; }
@@ -171,7 +209,6 @@
     gap: 8px;
   }
 
-  /* ボタン */
   .btn-row {
     display: flex;
     flex-wrap: wrap;
@@ -180,13 +217,13 @@
   }
 
   .btn {
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    background: #fff;
-    color: var(--text);
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
     padding: 10px 14px;
     border-radius: 12px;
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -194,54 +231,65 @@
     gap: 6px;
     transition: transform 0.08s ease, background 0.15s;
     user-select: none;
+    text-decoration: none;
   }
 
-  .btn:active {
-    transform: scale(0.96);
-  }
+  .btn:active { transform: scale(0.96); }
 
   .btn-primary {
     background: var(--accent);
     color: #fff;
-    border-color: var(--accent);
-    box-shadow: 0 3px 10px rgba(229, 57, 53, 0.28);
+    border-color: var(--accent-dark);
+    box-shadow: 0 3px 10px rgba(211, 47, 47, 0.28);
   }
 
   .btn-ok {
     background: var(--ok);
     color: #fff;
-    border-color: var(--ok);
+    border-color: #14532d;
   }
 
   .btn-blue {
     background: var(--blue);
     color: #fff;
-    border-color: var(--blue);
+    border-color: #0d47a1;
+  }
+
+  .btn-warn {
+    background: var(--warn-soft);
+    color: #9a3412;
+    border-color: #fdba74;
   }
 
   .btn-ghost {
-    background: var(--surface-2);
-    border-color: transparent;
-    padding: 6px 10px;
+    background: #e9eef5;
+    color: #1e293b;
+    border-color: #cbd5e1;
+    padding: 7px 10px;
     font-size: 0.78rem;
   }
 
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    border-radius: 9px;
+  }
+
   .btn-mic-inline {
-    background: #181a1f;
+    background: #1e293b;
     color: #fff;
-    border-color: #181a1f;
+    border-color: #0f172a;
     padding: 10px 14px;
   }
 
   .btn-mic-inline.recording {
     background: var(--accent);
-    border-color: var(--accent);
+    border-color: var(--accent-dark);
     animation: pulse 1.1s infinite;
   }
 
-  .btn-flex { flex: 1; min-width: 110px; }
+  .btn-flex { flex: 1; min-width: 100px; }
 
-  /* チップ */
   .chips {
     display: flex;
     flex-wrap: wrap;
@@ -250,12 +298,13 @@
   }
 
   .chip {
-    background: var(--surface-2);
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #eef2f7;
+    border: 1.5px solid #cbd5e1;
+    color: #1e293b;
     padding: 7px 12px;
     border-radius: 999px;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     user-select: none;
     transition: all 0.12s;
@@ -266,106 +315,165 @@
   .chip.active {
     background: var(--accent-soft);
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-dark);
   }
 
-  /* 文字数カウンター */
   .counter {
     font-size: 0.76rem;
     font-weight: 800;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
     background: var(--ok-soft);
     color: var(--ok);
+    border: 1px solid #86efac;
   }
 
   .counter.over {
     background: var(--accent-soft);
-    color: var(--accent);
+    color: var(--accent-dark);
+    border-color: #fca5a5;
   }
 
-  /* 利益表示 */
   .profit-bar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: 8px;
     margin-top: 12px;
-    background: #fff;
+    background: #ffffff;
     border-radius: 12px;
-    padding: 10px;
-    border: 1px solid rgba(25, 118, 210, 0.15);
+    padding: 12px 10px;
+    border: 1.5px solid #93c5fd;
     text-align: center;
   }
 
   .profit-bar span {
     display: block;
-    font-size: 0.7rem;
-    color: var(--muted);
-    font-weight: 600;
+    font-size: 0.72rem;
+    color: #475569;
+    font-weight: 700;
   }
 
   .profit-bar strong {
-    font-size: 1rem;
-    font-weight: 800;
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: #0f172a;
   }
 
-  .plus { color: var(--ok); }
-  .minus { color: var(--accent); }
+  .plus { color: #15803d !important; }
+  .minus { color: #c62828 !important; }
 
   .output-area {
     min-height: 220px;
     font-size: 0.9rem;
     line-height: 1.6;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    background: #fafafa;
+    background: #ffffff;
   }
 
   .hint {
-    font-size: 0.74rem;
-    color: var(--muted);
-    margin: 4px 0 0;
+    font-size: 0.75rem;
+    color: #475569;
+    margin: 5px 0 0;
   }
 
-  /* 履歴アイテム */
+  .bulk-panel {
+    background: #fff7ed;
+    border: 1.5px solid #fdba74;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .bulk-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #9a3412;
+    margin: 0 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
   .history-item {
-    background: #fff;
+    background: #f8fafc;
     border-radius: 14px;
     padding: 12px;
     margin-bottom: 10px;
-    border: 1px solid var(--border);
+    border: 1.5px solid #cbd5e1;
     box-shadow: var(--shadow-sm);
+  }
+
+  .history-item.at-floor {
+    border-color: #ef4444;
+    background: #fef2f2;
   }
 
   .history-title {
     font-weight: 800;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
+    color: #0f172a;
     margin-bottom: 2px;
   }
 
   .history-meta {
     font-size: 0.72rem;
-    color: var(--muted);
+    color: #475569;
+    font-weight: 600;
   }
 
-  .history-profit {
-    display: inline-block;
-    margin-top: 6px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--blue);
+  .history-price-box {
+    margin-top: 8px;
+    padding: 9px 10px;
     background: var(--blue-soft);
-    padding: 3px 8px;
-    border-radius: 8px;
+    border: 1px solid #93c5fd;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .history-price-box.warn-floor {
+    background: var(--accent-soft);
+    border-color: #fca5a5;
+  }
+
+  .history-price-main {
+    font-size: 0.98rem;
+    font-weight: 900;
+    color: var(--blue);
+  }
+
+  .history-price-box.warn-floor .history-price-main {
+    color: var(--accent-dark);
+  }
+
+  .history-price-sub {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .history-price-ten {
+    width: 100%;
+    font-size: 0.75rem;
+    color: #334155;
+    font-weight: 700;
+    border-top: 1px dashed #94a3b8;
+    padding-top: 5px;
+    margin-top: 2px;
   }
 
   .history-body {
     font-size: 0.78rem;
-    color: #444;
-    background: var(--surface-2);
+    color: #1e293b;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
     padding: 8px;
     border-radius: 10px;
     margin-top: 8px;
-    max-height: 76px;
+    max-height: 68px;
     overflow: hidden;
     white-space: pre-wrap;
   }
@@ -373,11 +481,11 @@
   .empty {
     text-align: center;
     padding: 40px 12px;
-    color: var(--muted);
+    color: #475569;
     font-size: 0.9rem;
+    font-weight: 700;
   }
 
-  /* 片手操作用：下部クイックアクションバー */
   .quick-bar {
     position: fixed;
     left: 12px;
@@ -395,8 +503,8 @@
     flex: 1.1;
     height: 48px;
     border-radius: 999px;
-    border: none;
-    background: #181a1f;
+    border: 1.5px solid #0f172a;
+    background: #1e293b;
     color: #fff;
     font-size: 0.88rem;
     font-weight: 800;
@@ -413,6 +521,7 @@
 
   .fab-rec.recording {
     background: var(--accent);
+    border-color: var(--accent-dark);
     animation: pulse 1.1s infinite;
   }
 
@@ -420,12 +529,12 @@
     flex: 1.2;
     height: 48px;
     border-radius: 999px;
-    border: none;
+    border: 1.5px solid var(--accent-dark);
     background: var(--accent);
     color: #fff;
     font-size: 0.88rem;
     font-weight: 800;
-    box-shadow: 0 6px 18px rgba(229, 57, 53, 0.35);
+    box-shadow: 0 6px 18px rgba(211, 47, 47, 0.35);
     cursor: pointer;
   }
 
@@ -435,12 +544,12 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: none;
+    border: 1.5px solid #14532d;
     background: var(--ok);
     color: #fff;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     font-weight: 800;
-    box-shadow: 0 6px 16px rgba(46, 125, 50, 0.3);
+    box-shadow: 0 6px 16px rgba(27, 126, 60, 0.32);
     cursor: pointer;
     flex-shrink: 0;
   }
@@ -454,12 +563,11 @@
   }
 
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.55); }
-    70% { box-shadow: 0 0 0 12px rgba(229, 57, 53, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.55); }
+    70% { box-shadow: 0 0 0 12px rgba(211, 47, 47, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
   }
 
-  /* ボトムナビゲーションバー */
   nav.bottom-nav {
     position: fixed;
     left: 0;
@@ -468,10 +576,9 @@
     z-index: 50;
     height: calc(var(--nav-h) + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid var(--border);
+    background: #ffffff;
+    border-top: 1.5px solid #cbd5e1;
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
   }
@@ -479,14 +586,14 @@
   .nav-item {
     border: none;
     background: transparent;
-    color: var(--muted);
+    color: #475569;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    font-size: 0.7rem;
-    font-weight: 700;
+    font-size: 0.72rem;
+    font-weight: 800;
     cursor: pointer;
   }
 
@@ -497,20 +604,20 @@
 
   .nav-item.active {
     color: var(--accent);
+    background: #fff1f0;
   }
 
-  /* トースト通知 */
   .toast {
     position: fixed;
     left: 50%;
     top: calc(env(safe-area-inset-top) + 64px);
     transform: translateX(-50%) translateY(-16px);
-    background: rgba(24, 26, 31, 0.94);
+    background: #0f172a;
     color: #fff;
     padding: 10px 18px;
     border-radius: 999px;
     font-size: 0.84rem;
-    font-weight: 700;
+    font-weight: 800;
     z-index: 100;
     opacity: 0;
     pointer-events: none;
@@ -529,8 +636,22 @@
 
 <header>
   <div class="app-brand">
-    <div class="app-icon">札</div>
-    <span>メル札ジェネレーター</span>
+    <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="merutagGold" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#e8d09a"/>
+          <stop offset="48%" stop-color="#c69f54"/>
+          <stop offset="100%" stop-color="#8e6b2d"/>
+        </linearGradient>
+      </defs>
+      <path d="M16 3.5L26.5 9.2V22.8L16 28.5L5.5 22.8V9.2L16 3.5Z" stroke="url(#merutagGold)" stroke-width="1.25" stroke-linejoin="round"/>
+      <path d="M10.5 21.5V12.2C10.5 11.4 11.4 11 12 11.6L16 15.6L20 11.6C20.6 11 21.5 11.4 21.5 12.2V21.5" stroke="url(#merutagGold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="16" cy="8.2" r="1.15" fill="url(#merutagGold)"/>
+    </svg>
+    <div class="brand-wordmark">
+      <span class="brand-en">Merutag</span>
+      <span class="brand-sub">メルタグ</span>
+    </div>
   </div>
   <span class="header-pill" id="modeBadge">作成中</span>
 </header>
@@ -545,7 +666,7 @@
         <span>🎤 順不同メモ・音声入力</span>
         <button class="btn btn-ghost" id="btnDemoText" type="button">例を入力</button>
       </div>
-      <textarea id="rawInput" rows="3" placeholder="例：無印のデニムジャケット、XL、肩幅47、身幅55、着丈68、袖丈65、裄丈88、未使用に近い、1〜3日で発送"></textarea>
+      <textarea id="rawInput" rows="3" placeholder="例：無印のデニムジャケット、XL、ネイビー、肩幅47、身幅55、着丈68、売価3500、仕入れ800、底値2000、ネコポス"></textarea>
       <div class="btn-row">
         <button class="btn btn-mic-inline" id="btnMicInline" type="button">
           <svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
@@ -554,6 +675,41 @@
         <button class="btn btn-primary btn-flex" id="btnParse" type="button">⚡ 自動反映</button>
         <button class="btn" id="btnClearRaw" type="button">クリア</button>
       </div>
+      <p class="hint">※売価・仕入れ・底値・送料（ネコポス等）・URL・検索語も自動で下へ振り分けます。</p>
+    </div>
+
+    <div class="card profit-card">
+      <div class="card-title"><span>🔎 相場検索 & 💰 利益・値下げ計算</span></div>
+      <input type="text" id="searchQuery" placeholder="相場検索キーワード（自動入力）">
+      <div class="btn-row">
+        <button class="btn btn-blue btn-flex" id="btnMercariSold" type="button">メルカリ売切</button>
+        <button class="btn btn-flex" id="btnMercariOnSale" type="button">販売中</button>
+        <button class="btn btn-flex" id="btnYahooClosed" type="button">ヤフオク相場</button>
+        <button class="btn btn-flex" id="btnAucfan" type="button">オークファン</button>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div><label class="field">想定売価（円）</label><input type="number" inputmode="numeric" id="salePrice" placeholder="3500"></div>
+        <div><label class="field">最低価格・底値（円）</label><input type="number" inputmode="numeric" id="floorPrice" placeholder="例：2000"></div>
+        <div><label class="field">仕入れ値（円）</label><input type="number" inputmode="numeric" id="costPrice" placeholder="800"></div>
+        <div><label class="field">送料（円）</label><input type="number" inputmode="numeric" id="shippingCost" value="210"></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div><label class="field">手数料（%）</label><input type="number" inputmode="numeric" id="feeRate" value="10"></div>
+        <div><label class="field">商品ページURL（直リンク用）</label><input type="url" id="itemUrl" placeholder="https://jp.mercari.com/item/..."></div>
+      </div>
+      <div class="chips">
+        <span class="chip ship-chip" data-cost="210">ネコポス210</span>
+        <span class="chip ship-chip" data-cost="230">ゆうパケ230</span>
+        <span class="chip ship-chip" data-cost="450">コンパクト450</span>
+        <span class="chip ship-chip" data-cost="750">60サイズ750</span>
+      </div>
+      <div class="profit-bar">
+        <div><span>手数料</span><strong id="calcFee">¥0</strong></div>
+        <div><span>純利益</span><strong id="calcProfit">¥0</strong></div>
+        <div><span>利益率</span><strong id="calcMargin">0%</strong></div>
+      </div>
+      <div class="hint" id="tenPercentPreview" style="margin-top:8px; font-weight:800; color:var(--blue);"></div>
     </div>
 
     <div class="card">
@@ -615,35 +771,6 @@
       </div>
     </div>
 
-    <div class="card profit-card">
-      <div class="card-title"><span>🔎 相場検索 & 💰 利益</span></div>
-      <input type="text" id="searchQuery" placeholder="相場検索キーワード（自動入力）">
-      <div class="btn-row">
-        <button class="btn btn-blue btn-flex" id="btnMercariSold" type="button">メルカリ売切</button>
-        <button class="btn btn-flex" id="btnMercariOnSale" type="button">販売中</button>
-        <button class="btn btn-flex" id="btnYahooClosed" type="button">ヤフオク相場</button>
-        <button class="btn btn-flex" id="btnAucfan" type="button">オークファン</button>
-      </div>
-
-      <div class="grid-2" style="margin-top:12px;">
-        <div><label class="field">想定売価（円）</label><input type="number" inputmode="numeric" id="salePrice" placeholder="3500"></div>
-        <div><label class="field">仕入れ値（円）</label><input type="number" inputmode="numeric" id="costPrice" placeholder="800"></div>
-        <div><label class="field">送料（円）</label><input type="number" inputmode="numeric" id="shippingCost" value="210"></div>
-        <div><label class="field">手数料（%）</label><input type="number" inputmode="numeric" id="feeRate" value="10"></div>
-      </div>
-      <div class="chips">
-        <span class="chip ship-chip" data-cost="210">ネコポス210</span>
-        <span class="chip ship-chip" data-cost="230">ゆうパケ230</span>
-        <span class="chip ship-chip" data-cost="450">コンパクト450</span>
-        <span class="chip ship-chip" data-cost="750">60サイズ750</span>
-      </div>
-      <div class="profit-bar">
-        <div><span>手数料</span><strong id="calcFee">¥0</strong></div>
-        <div><span>純利益</span><strong id="calcProfit">¥0</strong></div>
-        <div><span>利益率</span><strong id="calcMargin">0%</strong></div>
-      </div>
-    </div>
-
     <div class="card">
       <div class="card-title"><span>状態・発送</span></div>
       <div class="grid-2">
@@ -675,7 +802,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card output-card">
       <div class="card-title">
         <span>タイトル</span>
         <span class="counter" id="titleCounter">0 / 40</span>
@@ -725,19 +852,31 @@
   <section id="tab-history" class="hidden">
     <div class="card">
       <div class="card-title">
-        <span>保存した札 (<span id="histCountTitle">0</span>)</span>
+        <span>保存したタグ (<span id="histCountTitle">0</span>)</span>
         <div style="display:flex; gap:6px;">
           <button class="btn btn-ghost" id="btnExportJson" type="button">JSON</button>
           <button class="btn btn-ghost" id="btnClearHistory" type="button">全削除</button>
         </div>
       </div>
+
+      <div class="bulk-panel">
+        <div class="bulk-title">
+          <span>⚡ 表示中をまとめて値下げ計算</span>
+          <span class="hint" style="margin:0;">※300円未満＆底値ガード付</span>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <button class="btn btn-warn btn-flex btn-sm" id="btnBulkMinus100" type="button">一括 −100円</button>
+          <button class="btn btn-warn btn-flex btn-sm" id="btnBulkMinus10Pct" type="button">一括 10%引き</button>
+          <button class="btn btn-ghost btn-sm" id="btnBulkUndo" type="button">直前に戻す</button>
+        </div>
+      </div>
+
       <input type="text" id="histSearch" placeholder="キーワードで検索" style="margin-bottom:12px;">
       <div id="historyList"></div>
     </div>
   </section>
 </main>
 
-<!-- 片手操作クイックバー（作成タブのみ表示） -->
 <div class="quick-bar" id="quickBar">
   <button class="fab-rec" id="btnRecord" type="button">
     <svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
@@ -747,7 +886,6 @@
   <button class="fab-save" id="btnSaveHistory" type="button" title="履歴に保存">＋</button>
 </div>
 
-<!-- ボトムナビ -->
 <nav class="bottom-nav">
   <button class="nav-item active" data-tab="editor">
     <span class="icon">✏️</span>
@@ -764,8 +902,8 @@
 </nav>
 
 <script>
-const STORAGE_KEY = 'mercari_fuda_history_v1';
-const TPL_KEY = 'mercari_fuda_template_v1';
+const STORAGE_KEY = 'mercari_tag_history_v1';
+const TPL_KEY = 'mercari_tag_template_v1';
 const $ = id => document.getElementById(id);
 
 const DEFAULT_TPL = {
@@ -779,11 +917,12 @@ const fields = [
   'm_shoulder', 'm_width', 'm_length', 'm_sleeve', 'm_yuki',
   'm_waist', 'm_rise', 'm_inseam', 'm_total', 'm_thigh', 'm_hem',
   'condition', 'shipDays', 'shipMethod',
-  'salePrice', 'costPrice', 'shippingCost', 'feeRate'
+  'salePrice', 'floorPrice', 'costPrice', 'shippingCost', 'feeRate', 'itemUrl'
 ];
 
 let manualSearchQuery = false;
 let toastTimer = null;
+let lastHistoryBackup = null;
 
 function showToast(msg) {
   const el = $('toast');
@@ -793,7 +932,19 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-// テンプレート
+function calcTenPercentOff(price) {
+  if (!price || price <= 0) return 0;
+  const raw = Math.floor((price * 0.9) / 10) * 10;
+  return Math.max(300, raw);
+}
+
+function computeProfitObj(sale, cost, ship, rate) {
+  const fee = Math.floor(sale * (rate / 100));
+  const profit = sale - fee - ship - cost;
+  const margin = sale > 0 ? Math.round((profit / sale) * 100) : 0;
+  return { sale, cost, ship, rate, fee, profit, margin };
+}
+
 function loadTpl() {
   try {
     const saved = JSON.parse(localStorage.getItem(TPL_KEY) || 'null');
@@ -826,7 +977,6 @@ $('btnResetTpl').addEventListener('click', () => {
   showToast('初期値に戻しました');
 });
 
-// タブ切り替え
 const modeLabels = { editor: '作成中', template: '定型文設定', history: '履歴' };
 document.querySelectorAll('.nav-item').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -855,18 +1005,28 @@ function calcProfit() {
   const sale = parseFloat($('salePrice').value) || 0;
   const cost = parseFloat($('costPrice').value) || 0;
   const ship = parseFloat($('shippingCost').value) || 0;
-  const rate = parseFloat($('feeRate').value) || 0;
+  const rate = parseFloat($('feeRate').value) || 10;
 
-  const fee = Math.floor(sale * (rate / 100));
-  const profit = sale - fee - ship - cost;
-  const margin = sale > 0 ? Math.round((profit / sale) * 100) : 0;
+  const p = computeProfitObj(sale, cost, ship, rate);
 
-  $('calcFee').textContent = `¥${fee.toLocaleString()}`;
+  $('calcFee').textContent = `¥${p.fee.toLocaleString()}`;
   const pEl = $('calcProfit');
-  pEl.textContent = `¥${profit.toLocaleString()}`;
-  pEl.className = profit > 0 ? 'plus' : (profit < 0 ? 'minus' : '');
-  $('calcMargin').textContent = `${margin}%`;
-  return { sale, cost, ship, rate, fee, profit, margin };
+  pEl.textContent = `¥${p.profit.toLocaleString()}`;
+  pEl.className = p.profit > 0 ? 'plus' : (p.profit < 0 ? 'minus' : '');
+  $('calcMargin').textContent = `${p.margin}%`;
+
+  const previewEl = $('tenPercentPreview');
+  if (sale > 0) {
+    const off100 = Math.max(300, sale - 100);
+    const p100 = computeProfitObj(off100, cost, ship, rate);
+    const off10 = calcTenPercentOff(sale);
+    const p10 = computeProfitObj(off10, cost, ship, rate);
+    previewEl.textContent = `−100円：¥${off100.toLocaleString()} (利益 ¥${p100.profit.toLocaleString()}) ／ 10%引き：¥${off10.toLocaleString()} (利益 ¥${p10.profit.toLocaleString()})`;
+  } else {
+    previewEl.textContent = '';
+  }
+
+  return p;
 }
 
 function getSearchKeyword() {
@@ -920,7 +1080,7 @@ function generate() {
   const shipMethod = $('shipMethod').value.trim();
 
   if (!manualSearchQuery) {
-    $('searchQuery').value = [brand, item, size].filter(Boolean).join(' ');
+    $('searchQuery').value = [brand, item, size, color].filter(Boolean).join(' ');
   }
 
   const titleParts = [brand, item, features.split(/[、,\s ]+/)[0], size, color].filter(Boolean);
@@ -991,8 +1151,46 @@ document.querySelectorAll('#featureChips .chip').forEach(chip => {
 });
 
 function parseRawText(text) {
-  let remaining = text.replace(/ /g, ' ').replace(/，|,/g, '、').replace(/から/g, '〜').replace(/センチ|cm/gi, '').trim();
+  let remaining = text.replace(/ /g, ' ').replace(/，/g, ',').replace(/から/g, '〜').trim();
   if (!remaining) return;
+
+  const urlMatch = remaining.match(/https?:\/\/[^\s、,]+/);
+  if (urlMatch) {
+    $('itemUrl').value = urlMatch[0].trim();
+    remaining = remaining.replace(urlMatch[0], ' ');
+  }
+
+  remaining = remaining.replace(/(\d),(\d{3})/g, '$1$2').replace(/,/g, '、');
+
+  const extractPrice = (regex, id) => {
+    const m = remaining.match(regex);
+    if (m) {
+      $(id).value = m[1];
+      remaining = remaining.replace(m[0], ' ');
+      return true;
+    }
+    return false;
+  };
+
+  extractPrice(/(?:想定売価|売価|販売価格|出品価格|価格|値段)[\s:：約¥]*(\d+)\s*円?/, 'salePrice');
+  extractPrice(/(?:仕入れ値|仕入値|仕入れ|仕入|原価)[\s:：約¥]*(\d+)\s*円?/, 'costPrice');
+  extractPrice(/(?:最低価格|底値|最低|下限)[\s:：約¥]*(\d+)\s*円?/, 'floorPrice');
+  extractPrice(/送料[\s:：約¥]*(\d+)\s*円?/, 'shippingCost');
+
+  if (/ネコポス/.test(remaining)) { $('shippingCost').value = '210'; remaining = remaining.replace(/ネコポス/g, ' '); }
+  else if (/ゆうパケ(?:ットポスト)?/.test(remaining)) { $('shippingCost').value = '230'; remaining = remaining.replace(/ゆうパケ(?:ットポスト)?/g, ' '); }
+  else if (/コンパクト/.test(remaining)) { $('shippingCost').value = '450'; remaining = remaining.replace(/コンパクト/g, ' '); }
+  else if (/60サイズ/.test(remaining)) { $('shippingCost').value = '750'; remaining = remaining.replace(/60サイズ/g, ' '); }
+
+  if (!$('salePrice').value) {
+    const bareYen = remaining.match(/(\d{3,6})\s*円/);
+    if (bareYen) {
+      $('salePrice').value = bareYen[1];
+      remaining = remaining.replace(bareYen[0], ' ');
+    }
+  }
+
+  remaining = remaining.replace(/センチ|cm/gi, '');
 
   const extractNum = (regex, id) => {
     const m = remaining.match(regex);
@@ -1072,17 +1270,16 @@ function parseRawText(text) {
 
   manualSearchQuery = false;
   generate();
-  showToast('自動読み取りして反映しました');
+  showToast('相場検索・利益計算・基本情報に自動反映しました');
 }
 
 $('btnParse').addEventListener('click', () => parseRawText($('rawInput').value));
 $('btnClearRaw').addEventListener('click', () => { $('rawInput').value = ''; });
 $('btnDemoText').addEventListener('click', () => {
-  $('rawInput').value = '無印良品のデニムジャケット、XL、ネイビー、肩幅47、身幅55、着丈68、袖丈65、裄丈88、未使用に近い、スナップボタン、1〜3日で発送';
+  $('rawInput').value = '無印良品のデニムジャケット、XL、ネイビー、肩幅47、身幅55、着丈68、売価3500、仕入れ800、底値2000、ネコポス、未使用に近い、スナップボタン、1〜3日で発送';
   parseRawText($('rawInput').value);
 });
 
-// 音声入力（下部マイク＆カード内マイク共通）
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognition = null;
 let isRecording = false;
@@ -1138,7 +1335,6 @@ function toggleMic() {
 $('btnRecord').addEventListener('click', toggleMic);
 $('btnMicInline').addEventListener('click', toggleMic);
 
-// コピー
 function copyText(text, label) {
   navigator.clipboard.writeText(text).then(() => showToast(`${label}をコピーしました`));
 }
@@ -1146,7 +1342,6 @@ $('btnCopyTitle').addEventListener('click', () => copyText($('outTitle').value, 
 $('btnCopyBody').addEventListener('click', () => copyText($('outBody').value, '本文'));
 $('btnCopyAll').addEventListener('click', () => copyText(`${$('outTitle').value}\n\n${$('outBody').value}`, 'タイトル＋本文'));
 
-// リセット
 $('btnResetForm').addEventListener('click', () => {
   if (!confirm('入力内容をリセットしますか？')) return;
   fields.forEach(id => {
@@ -1165,7 +1360,6 @@ $('btnResetForm').addEventListener('click', () => {
   showToast('リセットしました');
 });
 
-// 履歴
 function loadHistory() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
 }
@@ -1185,13 +1379,101 @@ $('btnSaveHistory').addEventListener('click', () => {
   list.unshift({
     id: Date.now(),
     savedAt: new Date().toLocaleString('ja-JP'),
-    title: title || '（無題の札）',
+    title: title || '（無題のタグ）',
     body,
     data,
     profitInfo: calcProfit()
   });
   saveHistory(list);
   showToast('履歴に保存しました');
+});
+
+function applyDiscountToItem(item, mode) {
+  if (!item.data) item.data = {};
+  const sale = parseFloat(item.data.salePrice) || (item.profitInfo ? item.profitInfo.sale : 0);
+  if (sale <= 0) return false;
+
+  const floor = parseFloat(item.data.floorPrice) || 0;
+  const minLimit = Math.max(300, floor);
+
+  let nextSale = sale;
+  if (mode === 'minus100') {
+    nextSale = Math.max(minLimit, sale - 100);
+  } else if (mode === 'minus10pct') {
+    nextSale = Math.max(minLimit, calcTenPercentOff(sale));
+  }
+
+  const changed = nextSale !== sale;
+  item.data.salePrice = String(nextSale);
+  const cost = parseFloat(item.data.costPrice) || 0;
+  const ship = parseFloat(item.data.shippingCost) || 210;
+  const rate = parseFloat(item.data.feeRate) || 10;
+  item.profitInfo = computeProfitObj(nextSale, cost, ship, rate);
+  return changed;
+}
+
+window.discountItem = (id, mode) => {
+  const list = loadHistory();
+  const item = list.find(x => x.id === id);
+  if (!item) return;
+  lastHistoryBackup = JSON.stringify(list);
+  const changed = applyDiscountToItem(item, mode);
+  saveHistory(list);
+  renderHistory();
+  if (changed) {
+    showToast(`${mode === 'minus100' ? '−100円' : '10%引き'}に更新しました`);
+  } else {
+    showToast('最低価格（または売価未入力）のため据え置きです');
+  }
+};
+
+window.editItemUrl = (id) => {
+  const list = loadHistory();
+  const item = list.find(x => x.id === id);
+  if (!item) return;
+  if (!item.data) item.data = {};
+  const cur = item.data.itemUrl || '';
+  const input = prompt('メルカリの商品ページURLを貼り付けてください', cur);
+  if (input === null) return;
+  item.data.itemUrl = input.trim();
+  saveHistory(list);
+  renderHistory();
+  showToast(item.data.itemUrl ? 'URLを保存しました' : 'URLをクリアしました');
+};
+
+window.copyPrice = (price) => {
+  navigator.clipboard.writeText(String(price)).then(() => showToast(`¥${price.toLocaleString()} をコピーしました`));
+};
+
+function runBulkDiscount(mode) {
+  const q = $('histSearch').value.trim().toLowerCase();
+  const list = loadHistory();
+  if (list.length === 0) return;
+
+  lastHistoryBackup = JSON.stringify(list);
+  let count = 0;
+  list.forEach(item => {
+    const match = !q || (item.title + ' ' + item.body).toLowerCase().includes(q);
+    if (match && applyDiscountToItem(item, mode)) {
+      count++;
+    }
+  });
+  saveHistory(list);
+  renderHistory();
+  showToast(count > 0 ? `${count}件を${mode === 'minus100' ? '−100円' : '10%引き'}にしました` : '値下げできる対象がありませんでした');
+}
+
+$('btnBulkMinus100').addEventListener('click', () => runBulkDiscount('minus100'));
+$('btnBulkMinus10Pct').addEventListener('click', () => runBulkDiscount('minus10pct'));
+$('btnBulkUndo').addEventListener('click', () => {
+  if (!lastHistoryBackup) {
+    showToast('戻せる操作がありません');
+    return;
+  }
+  saveHistory(JSON.parse(lastHistoryBackup));
+  lastHistoryBackup = null;
+  renderHistory();
+  showToast('直前の価格に戻しました');
 });
 
 function renderHistory() {
@@ -1203,19 +1485,57 @@ function renderHistory() {
     return;
   }
   container.innerHTML = list.map(item => {
-    const pHtml = (item.profitInfo && item.profitInfo.sale > 0)
-      ? `<div class="history-profit">売価 ¥${item.profitInfo.sale.toLocaleString()} / 利益 ¥${item.profitInfo.profit.toLocaleString()} (${item.profitInfo.margin}%)</div>`
+    const data = item.data || {};
+    const sale = (item.profitInfo && item.profitInfo.sale) ? item.profitInfo.sale : (parseFloat(data.salePrice) || 0);
+    const cost = parseFloat(data.costPrice) || 0;
+    const ship = parseFloat(data.shippingCost) || 210;
+    const rate = parseFloat(data.feeRate) || 10;
+    const floor = parseFloat(data.floorPrice) || 0;
+    const url = (data.itemUrl || '').trim();
+
+    let priceHtml = '';
+    let isAtFloor = false;
+
+    if (sale > 0) {
+      const p = computeProfitObj(sale, cost, ship, rate);
+      const tenOff = calcTenPercentOff(sale);
+      const pTen = computeProfitObj(tenOff, cost, ship, rate);
+      isAtFloor = (floor > 0 && sale <= floor) || sale <= 300;
+      const floorText = floor > 0 ? ` / 底値¥${floor.toLocaleString()}` : '';
+      priceHtml = `
+        <div class="history-price-box ${isAtFloor ? 'warn-floor' : ''}">
+          <span class="history-price-main" onclick="copyPrice(${sale})" title="タップで価格コピー">¥${sale.toLocaleString()}</span>
+          <span class="history-price-sub">利益 ¥${p.profit.toLocaleString()} (${p.margin}%)${floorText}${isAtFloor ? ' ⚠️底値' : ''}</span>
+          <div class="history-price-ten">10%引き目安：¥${tenOff.toLocaleString()}（利益 ¥${pTen.profit.toLocaleString()} / ${pTen.margin}%）</div>
+        </div>
+        <div class="btn-row" style="margin-top:6px;">
+          <button class="btn btn-warn btn-sm btn-flex" onclick="discountItem(${item.id}, 'minus100')">−100円</button>
+          <button class="btn btn-warn btn-sm btn-flex" onclick="discountItem(${item.id}, 'minus10pct')">10%引き</button>
+          <button class="btn btn-ghost btn-sm" onclick="copyPrice(${sale})">価格コピー</button>
+        </div>
+      `;
+    }
+
+    const linkBtn = url
+      ? `<a class="btn btn-blue btn-sm btn-flex" href="${escapeHtml(url)}" target="_blank" rel="noopener">↗ 商品ページ</a>`
+      : `<button class="btn btn-ghost btn-sm btn-flex" onclick="editItemUrl(${item.id})">＋ URL登録</button>`;
+
+    const editUrlBtn = url
+      ? `<button class="btn btn-ghost btn-sm" onclick="editItemUrl(${item.id})">URL編集</button>`
       : '';
+
     return `
-      <div class="history-item">
+      <div class="history-item ${isAtFloor ? 'at-floor' : ''}">
         <div class="history-title">${escapeHtml(item.title)}</div>
         <div class="history-meta">${escapeHtml(item.savedAt)}</div>
-        ${pHtml}
+        ${priceHtml}
         <div class="history-body">${escapeHtml(item.body)}</div>
-        <div class="btn-row">
-          <button class="btn btn-ghost btn-flex" onclick="restoreItem(${item.id})">読み込む</button>
-          <button class="btn btn-ghost btn-flex" onclick="copyItem(${item.id})">コピー</button>
-          <button class="btn btn-ghost" onclick="deleteItem(${item.id})">削除</button>
+        <div class="btn-row" style="margin-top:8px;">
+          ${linkBtn}
+          ${editUrlBtn}
+          <button class="btn btn-ghost btn-sm btn-flex" onclick="restoreItem(${item.id})">読込</button>
+          <button class="btn btn-ghost btn-sm btn-flex" onclick="copyItem(${item.id})">全文コピー</button>
+          <button class="btn btn-ghost btn-sm" onclick="deleteItem(${item.id})">削除</button>
         </div>
       </div>
     `;
@@ -1238,7 +1558,7 @@ window.restoreItem = (id) => {
 
 window.copyItem = (id) => {
   const item = loadHistory().find(x => x.id === id);
-  if (item) copyText(`${item.title}\n\n${item.body}`, '履歴の札');
+  if (item) copyText(`${item.title}\n\n${item.body}`, '履歴のタグ');
 };
 
 window.deleteItem = (id) => {
@@ -1259,7 +1579,7 @@ $('btnExportJson').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(loadHistory(), null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'mercari_history.json';
+  a.download = 'merutag_history.json';
   a.click();
 });
 
